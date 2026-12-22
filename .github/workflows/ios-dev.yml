@@ -12,7 +12,7 @@ concurrency:
 jobs:
   testflight:
     name: Build + Sign + TestFlight Internal
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 60
     environment: development
     permissions:
