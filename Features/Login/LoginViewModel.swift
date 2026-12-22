@@ -190,10 +190,9 @@ final class LoginViewModel: ObservableObject {
     }
 
     /// Kare alınamadı veya kullanıcı vazgeçti → giriş GÖNDERİLMEZ (fail-closed: "ölçemedik" asla
-    /// "geçti" değildir). Nonce açıkça iptal edilir ki partner "lütfen bekleyiniz"de asılı kalmasın.
+    /// "geçti" değildir). Nonce'u `fail` iptal eder.
     func faceCaptureCancelled(moveFailed: Bool = false) {
         clearPendingLoginState()
-        Task { await cancelPop() }
         fail(title: L.t("login_face_cancelled_title"),
              message: L.t(moveFailed ? "login_face_move_failed_message" : "login_face_cancelled_message"),
              error: nil)
@@ -281,10 +280,7 @@ final class LoginViewModel: ObservableObject {
     private func handleLoginError(_ error: Error) async {
         clearPendingLoginState()
         if BiometricErrorClass.isCancellation(error) {
-            // Kullanıcı Face ID/Touch ID promptunu kapattı → arıza değil. Partner'ı "lütfen
-            // bekleyiniz"de bırakmamak için nonce'u AÇIKÇA iptal et: `fail` terminal=true yapar,
-            // dolayısıyla `onFlowDismissed` artık iptal etmez (Android `cancelQrNonce` paritesi).
-            await cancelPop()
+            // Kullanıcı Face ID/Touch ID promptunu kapattı → arıza değil.
             fail(title: L.t("biometric_cancelled_title"),
                  message: L.t("biometric_cancelled_message"),
                  error: error)
@@ -370,6 +366,13 @@ final class LoginViewModel: ObservableObject {
         // Seviye hatanın türünden gelir (geçersiz QR/kart yok/ağ/biyometrik iptal = warning/info, gerçek arıza = error).
         Log.failure(error != nil ? "Login başarısız: \(title)" : "Login başarısız: \(title) — \(message)",
                     error: error, category: .flow)
+        // Site "lütfen bekleyiniz"de kalmasın (Android `finishDeepLinkFlowOrUpdateUi` paritesi).
+        // 424 (PARTNER_CALLBACK_FAILED) hariç: doğrulama geçti, sonuç sunucuda; iptal onu bozar.
+        var callbackFailed = false
+        if let apiError = error as? APIClientError, case .http(424, _) = apiError { callbackFailed = true }
+        if !terminal, !nonce.isEmpty, !callbackFailed {
+            Task { await cancelPop() }
+        }
         terminal = true
         step = .failed(title: title, message: message, offersReset: offersReset)
     }

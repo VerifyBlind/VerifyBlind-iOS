@@ -58,7 +58,7 @@
 "demo_mode_title" = "Try with a sample card";
 "demo_mode_unlocked" = "Demo mode is on. The demo card only works on test sites.";
 "how_it_works_title" = "How Does the System Work?";
-"how_it_works_desc" = "VerifyBlind uses Zero-Knowledge Proof technology. Your identity data is stored encrypted only on your phone and is never stored on our servers. We only verify the cryptographic proof of your identity.";
+"how_it_works_desc" = "Your identity data is stored encrypted on your phone. During verification it is briefly decrypted, processed and deleted inside an isolated secure environment (enclave). The site receives only the answer to its question.";
 "history_action_registration" = "Card Added";
 "history_action_shared" = "Verification Completed";
 "history_action_deleted" = "Card Deleted";
@@ -205,7 +205,7 @@
 /* Girişteki canlı yüz adımı (LoginFaceView). Jest YOK: ekran ~2 saniyede bitmeli,
    yoksa 2FA/step-up kullanım alanı ölür. Android values/strings.xml ile birebir. */
 "login_face_title" = "Confirm it is you";
-"login_face_subtitle" = "Look at the camera, then do the move we ask for. Only the ID owner can complete a verification.";
+"login_face_subtitle" = "Look at the camera, then do the three moves we ask for. Only the ID owner can complete a verification.";
 "login_face_status_looking" = "Looking for your face…";
 "login_face_status_hold" = "Hold still…";
 "login_face_status_adjust" = "Take off glasses if you wear them, and face the light";
@@ -539,10 +539,10 @@
 "backup_loc_file" = "Save to file";
 "restore_loc_device" = "File on my phone";
 "backup_encrypt_checkbox" = "Encrypt (recommended)";
-"backup_password_hint" = "Password (min. 6 characters)";
+"backup_password_hint" = "Password (min. 10 characters, not only digits)";
 "backup_password_warning" = "If you forget your password you will permanently lose your activity history.";
 "backup_plaintext_warning" = "Anyone with access to your cloud account can see which services you proved your identity to and when.";
-"backup_password_too_short" = "Password must be at least 6 characters.";
+"backup_password_too_short" = "Password must be at least 10 characters and cannot be only digits.";
 "backup_do_export" = "Back up";
 "backup_save_failed" = "Could not save the file.";
 "backup_read_failed" = "Could not read the file.";
@@ -555,6 +555,7 @@
 "restore_no_files" = "No backup files found.";
 "restore_pick_file" = "Choose a backup";
 "restore_password_title" = "Enter backup password";
+"restore_password_hint" = "Backup password";
 "restore_wrong_password" = "Wrong password.";
 "restore_result" = "%1$ld added, %2$ld skipped.";
 "delete_all_title" = "Delete all history?";
@@ -573,7 +574,7 @@
 "legal_terms_link_dpa" = "Data Processing Agreement";
 "legal_terms_link_disclosure" = "Privacy Notice";
 "legal_terms_summary_title" = "In short";
-"legal_terms_summary_body" = "· Your identity number never leaves your device or the secure enclave.\n· You may only use the app with your own ID card.\n· The app is not a substitute for an official identity document.\n· You must have completed 15 years of age.\n· You can delete all your data at any time from Settings.";
+"legal_terms_summary_body" = "· Your identity number never leaves your device or the secure enclave.\n· You may only use the app with your own ID card.\n· The app is not a substitute for an official identity document.\n· You must have completed 15 years of age.\n· You can delete all data on your phone at any time from Settings.";
 "legal_terms_checkbox" = "I have read and accept the Terms of Use and the Data Processing Agreement.";
 "legal_terms_disclosure_checkbox" = "I have read and understood the Privacy Notice.";
 "legal_terms_accept" = "Accept and continue";

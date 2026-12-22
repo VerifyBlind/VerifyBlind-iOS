@@ -58,7 +58,7 @@
 "demo_mode_title" = "Deneme kartıyla dene";
 "demo_mode_unlocked" = "Demo modu açıldı. Demo kart yalnızca test sitelerinde çalışır.";
 "how_it_works_title" = "Sistem Nasıl Çalışır?";
-"how_it_works_desc" = "VerifyBlind, Sıfır Bilgi Kanıtı (Zero-Knowledge Proof) teknolojisi kullanır. Kimlik verileriniz sadece telefonunuzda şifreli saklanır ve sunucularımızda asla saklanmaz. Sadece kimliğinizin kriptografik kanıtını doğrularız.";
+"how_it_works_desc" = "Kimlik verileriniz telefonunuzda şifreli saklanır. Doğrulama sırasında yalıtılmış güvenli ortamda (enclave) kısa süre çözülür, işlenir ve silinir. Siteye yalnız sorduğu sorunun cevabı gider.";
 "history_action_registration" = "Kart Eklendi";
 "history_action_shared" = "Doğrulama Tamamlandı";
 "history_action_deleted" = "Kart Silindi";
@@ -205,7 +205,7 @@
 /* Girişteki canlı yüz adımı (LoginFaceView). Jest YOK: ekran ~2 saniyede bitmeli,
    yoksa 2FA/step-up kullanım alanı ölür. Android values-tr/strings.xml ile birebir. */
 "login_face_title" = "Sizin olduğunuzu doğrulayalım";
-"login_face_subtitle" = "Kameraya bakın, ardından istenen hareketi yapın. Doğrulamayı yalnız kimliğin sahibi tamamlayabilir.";
+"login_face_subtitle" = "Kameraya bakın, ardından istenen üç hareketi yapın. Doğrulamayı yalnız kimliğin sahibi tamamlayabilir.";
 "login_face_status_looking" = "Yüzünüz aranıyor…";
 "login_face_status_hold" = "Sabit durun…";
 "login_face_status_adjust" = "Gözlüğünüz varsa çıkarın ve yüzünüzü ışığa dönün";
@@ -539,10 +539,10 @@
 "backup_loc_file" = "Dosya olarak kaydet";
 "restore_loc_device" = "Telefonumdaki dosya";
 "backup_encrypt_checkbox" = "Şifrele (önerilir)";
-"backup_password_hint" = "Parola (en az 6 karakter)";
+"backup_password_hint" = "Parola (en az 10 karakter, yalnız rakam olamaz)";
 "backup_password_warning" = "Parolanızı unutursanız işlem geçmişinizi kalıcı olarak kaybedersiniz.";
 "backup_plaintext_warning" = "Bulut hesabınıza erişebilen herkes hangi hizmetlere ne zaman kimlik kanıtladığınızı görebilir.";
-"backup_password_too_short" = "Parola en az 6 karakter olmalı.";
+"backup_password_too_short" = "Parola en az 10 karakter olmalı ve yalnız rakamdan oluşmamalı.";
 "backup_do_export" = "Yedekle";
 "backup_save_failed" = "Dosya kaydedilemedi.";
 "backup_read_failed" = "Dosya okunamadı.";
@@ -555,6 +555,7 @@
 "restore_no_files" = "Yedek dosyası bulunamadı.";
 "restore_pick_file" = "Bir yedek seçin";
 "restore_password_title" = "Yedek parolasını girin";
+"restore_password_hint" = "Yedek parolası";
 "restore_wrong_password" = "Yanlış parola.";
 "restore_result" = "%1$ld eklendi, %2$ld atlandı.";
 "delete_all_title" = "Tüm geçmiş silinsin mi?";
@@ -573,7 +574,7 @@
 "legal_terms_link_dpa" = "Veri İşleme Sözleşmesi";
 "legal_terms_link_disclosure" = "Aydınlatma Metni";
 "legal_terms_summary_title" = "Kısaca";
-"legal_terms_summary_body" = "· Kimlik numaranız cihazınızdan ve güvenli enclave'den dışarı çıkmaz.\n· Uygulamayı yalnızca kendi kimlik kartınızla kullanabilirsiniz.\n· Uygulama resmi kimlik belgesi yerine geçmez.\n· 15 yaşını doldurmuş olmalısınız.\n· Tüm verilerinizi istediğiniz an Ayarlar'dan silebilirsiniz.";
+"legal_terms_summary_body" = "· Kimlik numaranız cihazınızdan ve güvenli enclave'den dışarı çıkmaz.\n· Uygulamayı yalnızca kendi kimlik kartınızla kullanabilirsiniz.\n· Uygulama resmi kimlik belgesi yerine geçmez.\n· 15 yaşını doldurmuş olmalısınız.\n· Telefonunuzdaki tüm verileri istediğiniz an Ayarlar'dan silebilirsiniz.";
 "legal_terms_checkbox" = "Kullanım Şartları'nı ve Veri İşleme Sözleşmesi'ni okudum, kabul ediyorum.";
 "legal_terms_disclosure_checkbox" = "Aydınlatma Metni'ni okudum ve anladım.";
 "legal_terms_accept" = "Kabul et ve devam et";

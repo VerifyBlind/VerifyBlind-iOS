@@ -56,7 +56,7 @@ struct BackupSettingsView: View {
                 // Şifreli dosya parolası — alert içinde SecureField (iOS 16). Mesaj alert'iyle çakışmasın
                 // diye AYRI view'a (ScrollView) iliştirildi.
                 .alert(L.t("restore_password_title"), isPresented: $vm.showRestorePassword) {
-                    SecureField(L.t("backup_password_hint"), text: $vm.restorePassword)
+                    SecureField(L.t("restore_password_hint"), text: $vm.restorePassword)
                     Button(L.t("common_ok")) { vm.submitRestorePassword() }
                     Button(L.t("btn_cancel"), role: .cancel) {}
                 }
@@ -138,6 +138,10 @@ struct BackupSettingsView: View {
             if vm.encryptEnabled {
                 SecureField(L.t("backup_password_hint"), text: $vm.exportPassword)
                     .textFieldStyle(.roundedBorder)
+                if vm.exportPasswordRejected {
+                    Text(L.t("backup_password_too_short"))
+                        .font(.system(size: 12, weight: .semibold)).foregroundColor(.red)
+                }
                 Text(L.t("backup_password_warning"))
                     .font(.system(size: 12)).foregroundColor(.red)
             } else {
@@ -222,6 +226,7 @@ final class BackupViewModel: ObservableObject {
     @Published var showEncryptSheet = false
     @Published var encryptEnabled = true
     @Published var exportPassword = ""
+    @Published var exportPasswordRejected = false
     private var exportTarget: BackupExportTarget = .file
 
     // "Dosya olarak kaydet" paylaşımı
@@ -249,16 +254,16 @@ final class BackupViewModel: ObservableObject {
         exportTarget = target
         encryptEnabled = true
         exportPassword = ""
+        exportPasswordRejected = false
         showEncryptSheet = true
     }
 
     func confirmExport() {
         let encrypt = encryptEnabled
         let password = exportPassword
-        if encrypt && password.count < 6 {
-            message = L.t("backup_password_too_short")
-            return
-        }
+        // Hata sayfanın içinde gösterilir: `message` uyarısı bu sayfa açıkken görünmez.
+        exportPasswordRejected = encrypt && (password.count < 10 || password.allSatisfy { $0.isNumber })
+        if exportPasswordRejected { return }
         showEncryptSheet = false
         let target = exportTarget
         Task {

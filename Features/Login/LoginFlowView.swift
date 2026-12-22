@@ -138,6 +138,7 @@ private struct FaceRetryStepView: View {
 private struct QRScanStepView: View {
     let onResult: (String) -> Void
     let onCancel: () -> Void
+    @Environment(\.openURL) private var openURL
 
     // QR kamerası 1080p (format sistemin — bkz. CameraController.configure), varsayılan 2x açılır.
     // `zoom` butonun seçili durumu için.
@@ -166,18 +167,20 @@ private struct QRScanStepView: View {
                 VStack(spacing: 12) {
                     Image(systemName: "video.slash.fill").font(.system(size: 40)).foregroundStyle(.white)
                     Text(L.t("camera_permission_required")).foregroundStyle(.white)
+                    if camera.permissionDenied {
+                        Button(L.t("btn_open_settings")) {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+                }
+                VStack {
+                    closeButton
+                    Spacer()
                 }
             } else {
                 VStack {
-                    HStack {
-                        Button(action: onCancel) {
-                            Image(systemName: "xmark").font(.system(size: 18, weight: .semibold))
-                                .foregroundColor(.white).padding(12)
-                                .background(.black.opacity(0.4), in: Circle())
-                        }
-                        Spacer()
-                    }
-                    .padding(16)
+                    closeButton
 
                     Text(L.t("scan_qr_instruction"))
                         .font(.system(size: 16, weight: .bold)).foregroundColor(.white)
@@ -247,6 +250,18 @@ private struct QRScanStepView: View {
                 try? await Task.sleep(nanoseconds: Self.focusScanInterval)
             }
         }
+    }
+
+    private var closeButton: some View {
+        HStack {
+            Button(action: onCancel) {
+                Image(systemName: "xmark").font(.system(size: 18, weight: .semibold))
+                    .foregroundColor(.white).padding(12)
+                    .background(.black.opacity(0.4), in: Circle())
+            }
+            Spacer()
+        }
+        .padding(16)
     }
 
     /// Sağ alt köşe zoom pill butonu (2x).

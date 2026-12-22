@@ -27,6 +27,7 @@ echo "=== Generate xcconfig ==="
 # xcconfig treats '//' as comment start → URL/DSN values get truncated.
 # Escape '//' → '/$()/' ($() expands to empty string at Xcode build time).
 DSN_ESC=$(printf '%s' "${SENTRY_DSN:-}" | sed 's|//|/$()/|g')
+DEVKEY_ESC=$(printf '%s' "${ENCLAVE_DEVELOPER_PUBLIC_KEY:-}" | sed 's|//|/$()/|g')
 
 # Google Sign-In (Aşama 5 yedekleme): reversed client id yoksa client id'den türet.
 # client id "<NUM>-<HASH>.apps.googleusercontent.com" → reversed "com.googleusercontent.apps.<NUM>-<HASH>".
@@ -43,7 +44,7 @@ fi
 xcconfig_body() {
   echo "#include? \"../Pods/Target Support Files/Pods-VerifyBlind/Pods-VerifyBlind.$1.xcconfig\""
   echo "API_BASE_URL = https:/\$()/api.verifyblind.com/api/verify/"
-  echo "ENCLAVE_DEVELOPER_PUBLIC_KEY = ${ENCLAVE_DEVELOPER_PUBLIC_KEY:-}"
+  echo "ENCLAVE_DEVELOPER_PUBLIC_KEY = $DEVKEY_ESC"
   echo "APPLE_TEAM_ID = ${APPLE_TEAM_ID}"
   echo "IOS_BUNDLE_ID = ${BUNDLE_ID}"
   echo "APP_ATTEST_ENVIRONMENT = ${APP_ATTEST_ENVIRONMENT}"

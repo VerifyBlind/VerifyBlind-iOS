@@ -345,6 +345,7 @@ private struct PreparationStepView: View {
 private struct MRZScanStepView: View {
     var isDemo: Bool = false
     let onResult: (MRZParser.Result) -> Void
+    @Environment(\.openURL) private var openURL
     @StateObject private var camera = CameraController(position: .back)
     @State private var scanner = MRZScanner()
     @State private var scanLineProgress: CGFloat = 0
@@ -468,6 +469,12 @@ private struct MRZScanStepView: View {
         VStack(spacing: 12) {
             Image(systemName: "video.slash.fill").font(.system(size: 40)).foregroundStyle(.white)
             Text(L.t("camera_permission_required")).foregroundStyle(.white)
+            if camera.permissionDenied {
+                Button(L.t("btn_open_settings")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+                .buttonStyle(.borderedProminent)
+            }
         }
     }
 }

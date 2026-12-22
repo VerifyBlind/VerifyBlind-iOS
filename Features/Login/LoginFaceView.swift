@@ -18,6 +18,7 @@ struct LoginFaceView: View {
     let onCancel: (_ moveFailed: Bool) -> Void
 
     @State private var savedBrightness: CGFloat?
+    @Environment(\.openURL) private var openURL
 
     private let grayColor = Color(red: 0.333, green: 0.333, blue: 0.333) // #555555
     private let redColor  = Color(red: 1.0, green: 0.267, blue: 0.267)   // #FF4444
@@ -177,6 +178,14 @@ struct LoginFaceView: View {
                 .foregroundColor(.black)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
+            if camera.permissionDenied {
+                // İzin değişince iOS uygulamayı kapatır; istek açık kalmasın diye akış da biter.
+                Button(L.t("btn_open_settings")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    viewModel.cancel()
+                }
+                .buttonStyle(.borderedProminent)
+            }
             Button(L.t("btn_cancel")) { viewModel.cancel() }
         }
     }
