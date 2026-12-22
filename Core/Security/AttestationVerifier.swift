@@ -155,24 +155,43 @@ IwLz3/Y=
             }
         }
 
-        let policy = SecPolicyCreateBasicX509()
-        var trust: SecTrust?
-        guard SecTrustCreateWithCertificates(certs as CFArray, policy, &trust) == errSecSuccess,
-              let trust else {
-            return (false, "SecTrust oluşturulamadı")
-        }
-
         // Yalnız AWS Root G1 + tanınan parmak izleri anchor olarak kullan
         var anchors: [SecCertificate] = [awsRoot]
         for cert in certs {
             let fp = sha256Hex(SecCertificateCopyData(cert) as Data)
             if trustedFingerprints.contains(fp) { anchors.append(cert) }
         }
+        return validateChain(certs: certs, anchors: anchors)
+    }
+
+    /// Telefon saati geri kalabilir: leaf ~3 saatte bir yenilenir ve notBefore yenilenme anıdır.
+    private static let clockBehindTolerance: TimeInterval = 5 * 60
+
+    /// Zinciri `now` anına göre doğrular. Yalnız tarih hatasında zincirin TAMAMI bir kez de
+    /// toleranslı saatle doğrulanır. Saat yalnız ileri alınır: süresi dolmuş sertifika için tolerans yoktur.
+    static func validateChain(certs: [SecCertificate], anchors: [SecCertificate], now: Date = Date()) -> (Bool, String) {
+        let policy = SecPolicyCreateBasicX509()
+        var trust: SecTrust?
+        guard SecTrustCreateWithCertificates(certs as CFArray, policy, &trust) == errSecSuccess,
+              let trust else {
+            return (false, "SecTrust oluşturulamadı")
+        }
         SecTrustSetAnchorCertificates(trust, anchors as CFArray)
         SecTrustSetAnchorCertificatesOnly(trust, true)
+        SecTrustSetVerifyDate(trust, now as CFDate)
 
         var cfErr: CFError?
         if SecTrustEvaluateWithError(trust, &cfErr) { return (true, "OK") }
+
+        // iOS "henüz geçerli değil" durumunu da "expired" koduyla bildiriyor.
+        let code = cfErr.map { OSStatus(truncatingIfNeeded: CFErrorGetCode($0)) }
+        if code == errSecCertificateExpired || code == errSecCertificateNotValidYet {
+            SecTrustSetVerifyDate(trust, now.addingTimeInterval(clockBehindTolerance) as CFDate)
+            if SecTrustEvaluateWithError(trust, nil) {
+                Log.info("[Tasdik] Zincir saat toleransıyla doğrulandı (telefon saati geri)", category: .flow)
+                return (true, "OK")
+            }
+        }
         let desc = cfErr.map { CFErrorCopyDescription($0) as String } ?? "Doğrulama hatası"
 
         // ZİNCİRİN TAMAMINI HATAYA YAZ.
